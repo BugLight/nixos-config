@@ -16,6 +16,7 @@
 
       # Features
       flatpak
+      graphical-boot
       media
       noctalia-greeter
       power
