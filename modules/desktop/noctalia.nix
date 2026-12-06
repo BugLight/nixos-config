@@ -3,6 +3,15 @@
   lib,
   ...
 }: {
+  flake.modules.nixos.noctalia-greeter = {
+    imports = [inputs.noctalia-greeter.nixosModules.default];
+
+    services.displayManager.noctalia-greeter = {
+      enable = true;
+      settings.appearence.hide_logo = true;
+    };
+  };
+
   flake.modules.homeManager.noctalia = {
     config,
     pkgs,

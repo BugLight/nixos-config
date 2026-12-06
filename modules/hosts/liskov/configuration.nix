@@ -17,6 +17,7 @@
       # Features
       flatpak
       media
+      noctalia-greeter
       power
       sops
       secure-boot

@@ -6,17 +6,6 @@
   flake.modules.nixos.sway = {pkgs, ...}: {
     environment.systemPackages = [pkgs.tuigreet];
 
-    services.greetd = {
-      enable = true;
-
-      settings = rec {
-        default_session = {
-          command = "${pkgs.tuigreet}/bin/tuigreet --time --cmd sway";
-          user = "greeter";
-        };
-      };
-    };
-
     # Enable the gnome-keyring secrets vault.
     # Will be exposed through DBus to programs willing to store secrets.
     services.gnome.gnome-keyring.enable = true;
