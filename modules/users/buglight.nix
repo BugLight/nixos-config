@@ -15,8 +15,9 @@
     imports = with inputs.self.modules.homeManager; [
       cli
       firefox
-      ghostty
       flatpak
+      ghostty
+      keepassxc
       neovim
       nix-garbage-collection
       noctalia
