@@ -10,6 +10,8 @@
       enable = true;
       settings.appearence.hide_logo = true;
     };
+
+    security.pam.services.login.fprintAuth = false;
   };
 
   flake.modules.homeManager.noctalia = {
