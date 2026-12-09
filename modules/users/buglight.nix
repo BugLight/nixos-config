@@ -25,6 +25,7 @@
       sops
       telegram
       tmux
+      zoom
       zsh
     ];
 
