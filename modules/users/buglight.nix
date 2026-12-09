@@ -1,4 +1,6 @@
-{inputs, ...}: {
+{inputs, ...}: let
+  realName = "Dani Zhukov";
+in {
   flake.modules.nixos.buglight = {pkgs, ...}: {
     imports = [
       inputs.self.modules.nixos.zsh
@@ -22,8 +24,10 @@
       nix-garbage-collection
       noctalia
       openpgp
+      protonmail-bridge
       sops
       telegram
+      thunderbird
       tmux
       zoom
       zsh
@@ -40,11 +44,28 @@
 
     # Git config
     programs.git.settings.user = {
-      name = "Dani Zhukov";
+      name = realName;
       email = "dmzhukov@outlook.com";
       signing = {
         key = "9AE76E7B05AD45F5";
         signByDefault = true;
+      };
+    };
+
+    accounts.email.accounts."dmzhukov@outlook.com" = {
+      inherit realName;
+
+      address = "dmzhukov@outlook.com";
+      flavor = "outlook.office365.com";
+      primary = true;
+      userName = "dmzhukov@outlook.com";
+
+      thunderbird = {
+        enable = true;
+        settings = id: {
+          "mail.server.server_${id}.authMethod" = 10;
+          "mail.smtpserver.smtp_${id}.authMethod" = 10;
+        };
       };
     };
   };
