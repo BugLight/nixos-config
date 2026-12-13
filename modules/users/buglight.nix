@@ -23,6 +23,7 @@ in {
       neovim
       nix-garbage-collection
       noctalia
+      opencode
       openpgp
       protonmail-bridge
       sops

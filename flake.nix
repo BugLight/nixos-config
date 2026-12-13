@@ -2,20 +2,17 @@
   description = "buglight's home and os config";
 
   inputs = {
-    # NixOS official package source, using the unstable branch
-    nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
+    # NixOS official package source, using the stable branch
+    nixpkgs.url = "github:nixos/nixpkgs/nixos-26.05";
+
+    # Unstable nixpkgs for particular cases
+    nixpkgs-unstable.url = "github:nixos/nixpkgs/nixos-unstable";
 
     # Flake-parts modular framework
-    flake-parts = {
-      url = "github:hercules-ci/flake-parts";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
+    flake-parts.url = "github:hercules-ci/flake-parts";
 
     # Recursively import Nix modules from a directory
-    import-tree = {
-      url = "github:denful/import-tree";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
+    import-tree.url = "github:denful/import-tree";
 
     # home-manager, used for managing user configuration
     home-manager = {
@@ -60,10 +57,7 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    nix-flatpak = {
-      url = "github:gmodena/nix-flatpak/?ref=latest";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
+    nix-flatpak.url = "github:gmodena/nix-flatpak/?ref=latest";
 
     # Other non-flake inputs
 
