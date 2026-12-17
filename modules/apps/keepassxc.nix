@@ -1,12 +1,56 @@
 {
-  flake.modules.homeManager.keepassxc = {
+  flake.modules.homeManager.keepassxc = {config, ...}: {
     programs.keepassxc = {
       enable = true;
       settings = {
+        FdoSecrets = {
+          Enabled = true; # Enable Secret Service Integration
+          ConfirmAccessItem = false;
+        };
+
         Browser = {
           Enabled = true;
           UpdateBinaryPath = false;
           SearchInAllDatabases = true;
+        };
+      };
+    };
+
+    systemd.user.services = {
+      keepassxc = {
+        Unit = {
+          Description = "Keepassxc secret service";
+          After = "graphical-session.target";
+        };
+
+        Service = {
+          Type = "dbus";
+          BusName = "org.freedesktop.secrets";
+          ExecStart = "${config.programs.keepassxc.package}/bin/keepassxc";
+          Restart = "always";
+        };
+
+        Install = {
+          WantedBy = ["graphical-session.target"];
+        };
+      };
+
+      keepassxc-unlocked = {
+        Unit = {
+          Description = "Keepassxc database unlocked";
+          After = "keepassxc.service";
+          Requires = "keepassxc.service";
+        };
+
+        Service = {
+          Type = "oneshot";
+          ExecStart = ''|until busctl --user get-property \
+            org.freedesktop.secrets \
+            /org/freedesktop/secrets/aliases/default \
+            org.freedesktop.Secret.Collection \
+            Locked | grep -q false; do sleep 5; done
+          '';
+          RemainAfterExit = true;
         };
       };
     };
