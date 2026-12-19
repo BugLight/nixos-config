@@ -53,20 +53,49 @@ in {
       };
     };
 
-    accounts.email.accounts."dmzhukov@outlook.com" = {
-      inherit realName;
+    accounts.email.accounts = {
+      "dmzhukov@outlook.com" = {
+        inherit realName;
 
-      address = "dmzhukov@outlook.com";
-      flavor = "outlook.office365.com";
-      primary = true;
-      userName = "dmzhukov@outlook.com";
+        address = "dmzhukov@outlook.com";
+        flavor = "outlook.office365.com";
+        primary = true;
+        userName = "dmzhukov@outlook.com";
 
-      thunderbird = {
-        enable = true;
-        settings = id: {
-          "mail.server.server_${id}.authMethod" = 10;
-          "mail.smtpserver.smtp_${id}.authMethod" = 10;
+        thunderbird = {
+          enable = true;
+          settings = id: {
+            "mail.server.server_${id}.authMethod" = 10;
+            "mail.smtpserver.smtp_${id}.authMethod" = 10;
+          };
         };
+      };
+
+      "zhdani@buglight.me" = {
+        inherit realName;
+
+        address = "zhdani@buglight.me";
+        userName = "zhdani@buglight.me";
+
+        imap = {
+          host = "127.0.0.1";
+          port = 1143;
+          tls = {
+            enable = true;
+            useStartTls = true;
+          };
+        };
+
+        smtp = {
+          host = "127.0.0.1";
+          port = 1025;
+          tls = {
+            enable = true;
+            useStartTls = true;
+          };
+        };
+
+        thunderbird.enable = true;
       };
     };
   };
