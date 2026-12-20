@@ -13,7 +13,7 @@ in {
     };
   };
 
-  buglight.homeManager.configurations.buglight = {config, ...}: {
+  buglight.homeManager.configurations.buglight = {config, pkgs, ...}: {
     imports = with inputs.self.modules.homeManager; [
       cli
       firefox
@@ -32,6 +32,11 @@ in {
       tmux
       zoom
       zsh
+    ];
+
+    # User packages
+    home.packages = with pkgs; [
+      aseprite
     ];
 
     # Flatpak
