@@ -3,15 +3,27 @@
     programs.keepassxc = {
       enable = true;
       settings = {
+        Browser = {
+          Enabled = true;
+          UpdateBinaryPath = false;
+          SearchInAllDatabases = true;
+        };
+
         FdoSecrets = {
           Enabled = true; # Enable Secret Service Integration
           ConfirmAccessItem = false;
         };
 
-        Browser = {
-          Enabled = true;
-          UpdateBinaryPath = false;
-          SearchInAllDatabases = true;
+        GUI = {
+          CheckForUpdates = false;
+          CompactMode = true;
+          HideMenubar = true;
+          ShowTrayIcon = true;
+        };
+
+        Security = {
+          ClearClipboardTimeout = 15;
+          LockDatabaseIdle = false;
         };
       };
     };
@@ -75,5 +87,18 @@
         };
       };
     };
+
+    wayland.windowManager.sway.config.window.commands = [
+      {
+        criteria.app_id = "org.keepassxc.KeePassXC";
+        command = ''
+          floating enable, \
+          resize set 900 600, \
+          move position center, \
+          move scratchpad, \
+          scratchpad show
+        '';
+      }
+    ];
   };
 }
