@@ -48,6 +48,8 @@
         };
 
         terminal = config.terminal.package.meta.mainProgram;
+
+        workspaceLayout = "tabbed";
       };
 
       extraConfig = ''
