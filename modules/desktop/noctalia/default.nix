@@ -9,6 +9,7 @@
       inputs.noctalia.homeModules.default
 
       # Compositor specific modules
+      inputs.self.modules.homeManager.noctalia-mango
       inputs.self.modules.homeManager.noctalia-sway
     ];
 

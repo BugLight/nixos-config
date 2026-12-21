@@ -1,4 +1,8 @@
-{lib, ...}: {
+{
+  inputs,
+  lib,
+  ...
+}: {
   flake.modules.homeManager.base = {
     config,
     pkgs,
@@ -11,6 +15,11 @@
     options.terminal.package = lib.mkPackageOption pkgs "terminal" {
       default = ["foot"];
     };
+
+    # Globally required imports with options
+    imports = [
+      inputs.mango.hmModules.mango
+    ];
 
     config = {
       home = {
