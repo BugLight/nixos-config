@@ -21,13 +21,17 @@ in {
     default = [];
   };
 
-  config.flake.modules.nixos.home-manager = {config, ...}: let
+  config.flake.modules.nixos.home-manager = {
+    config,
+    hostname,
+    ...
+  }: let
     system = config.nixpkgs.hostPlatform.system;
   in {
     imports = [homeManager.nixosModules.home-manager];
     home-manager.useGlobalPkgs = true;
     home-manager.useUserPackages = false;
-    home-manager.extraSpecialArgs = {inherit system;};
+    home-manager.extraSpecialArgs = {inherit hostname system;};
     home-manager.users =
       lib.mapAttrs (username: _: {
         _module.args = {inherit username;};
@@ -47,6 +51,7 @@ in {
           pkgs = withSystem system ({pkgs, ...}: pkgs);
 
           extraSpecialArgs = {
+            hostname = null;
             inherit system username;
           };
 

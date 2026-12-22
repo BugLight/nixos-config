@@ -11,9 +11,17 @@ in {
       extraGroups = ["networkmanager" "wheel" "video" "tss"];
       shell = pkgs.zsh;
     };
+
+    # Allow syncthing ports
+    networking.firewall.allowedTCPPorts = [22000];
+    networking.firewall.allowedUDPPorts = [22000];
   };
 
-  buglight.homeManager.configurations.buglight = {config, pkgs, ...}: {
+  buglight.homeManager.configurations.buglight = {
+    config,
+    pkgs,
+    ...
+  }: {
     imports = with inputs.self.modules.homeManager; [
       cli
       firefox
@@ -27,6 +35,7 @@ in {
       openpgp
       protonmail-bridge
       sops
+      syncthing
       telegram
       thunderbird
       tmux
@@ -101,6 +110,13 @@ in {
         };
 
         thunderbird.enable = true;
+      };
+    };
+
+    services.syncthing.settings.folders = {
+      passwords = {
+        path = "${config.home.homeDirectory}/Passwords";
+        devices = ["phone" "ada"];
       };
     };
   };

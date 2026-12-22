@@ -5,3 +5,7 @@ creation_rules:
     key_groups:
       - age:
           - *liskov
+  - path_regex: secrets/liskov/[^/]+\.pem$
+    key_groups:
+      - age:
+          - *liskov
