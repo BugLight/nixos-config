@@ -22,6 +22,8 @@
     xdg = {
       enable = true;
 
+      mimeApps.enable = true;
+
       portal = {
         enable = true;
         extraPortals = lib.mkIf (osConfig != null) osConfig.xdg.portal.extraPortals;

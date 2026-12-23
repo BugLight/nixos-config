@@ -69,5 +69,10 @@
         };
       };
     };
+
+    xdg.mimeApps.associations.added = {
+      "application/pdf" = ["firefox.desktop"];
+      "application/x-pdf" = ["firefox.desktop"];
+    };
   };
 }

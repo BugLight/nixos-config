@@ -28,6 +28,7 @@ in {
       flatpak
       ghostty
       keepassxc
+      libreoffice
       luciole
       neovim
       nix-garbage-collection
