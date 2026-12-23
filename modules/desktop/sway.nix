@@ -9,6 +9,7 @@
     # enable Sway window manager
     programs.sway = {
       enable = true;
+      package = pkgs.swayfx;
       wrapperFeatures.gtk = true;
     };
 
@@ -25,6 +26,8 @@
   }: {
     wayland.windowManager.sway = {
       enable = true;
+      checkConfig = false;
+      package = pkgs.swayfx;
       wrapperFeatures.gtk = true;
 
       config = {
@@ -37,6 +40,15 @@
           followMouse = "always";
           mouseWarping = true;
           newWindow = "focus";
+        };
+
+        fonts = {
+          names = [
+            "FiraCode Nerd Font Mono"
+            "DejaVu Sans Mono"
+          ];
+          size = 11.0;
+          style = "Semi-Condensed";
         };
 
         gaps = {
@@ -83,6 +95,20 @@
             fullscreen enable; \
           [floating con_id=__focused__ workspace=__focused__] \
             floating disable
+
+        # SwayFX
+        animation_duration_ms 450
+
+        shadows enable
+
+        corner_radius 4
+
+        blur enable
+        blur_xray disable
+        blur_radius 4
+        blur_passes 2
+
+        scratchpad_minimize disable
       '';
     };
 
