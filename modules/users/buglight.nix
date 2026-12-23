@@ -28,6 +28,7 @@ in {
       flatpak
       ghostty
       keepassxc
+      luciole
       neovim
       nix-garbage-collection
       noctalia

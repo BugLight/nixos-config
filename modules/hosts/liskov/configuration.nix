@@ -15,9 +15,9 @@
       buglight
 
       # Features
+      desktop
       flatpak
       graphical-boot
-      media
       noctalia-greeter
       power
       sops

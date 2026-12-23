@@ -53,6 +53,9 @@
 
     nix-flatpak.url = "github:gmodena/nix-flatpak/?ref=latest";
 
+    # File manager for Wayland
+    luciole.url = "github:noctalia-dev/luciole/cachix";
+
     # Other non-flake inputs
 
     powerlevel10k = {

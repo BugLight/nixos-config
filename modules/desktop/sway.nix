@@ -12,6 +12,9 @@
       wrapperFeatures.gtk = true;
     };
 
+    # XDG portal integration
+    xdg.portal.wlr.enable = true;
+
     home-manager.sharedModules = [inputs.self.modules.homeManager.sway];
   };
 
@@ -54,6 +57,10 @@
             natural_scroll = "enabled";
             tap = "disabled";
           };
+        };
+
+        keybindings = lib.mkOptionDefault {
+          "Mod4+g" = "exec xdg-open $HOME";
         };
 
         terminal = config.terminal.package.meta.mainProgram;
