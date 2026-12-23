@@ -1,6 +1,6 @@
 let
-  cloudModel = "openai/gpt-5.6-sol";
-  subagentModel = "openai/gpt-5.6-luna";
+  cloudModel = "openai/gpt-6.2-sol";
+  subagentModel = "openai/gpt-6.2-luna";
 in {
   flake.modules.homeManager.opencode = {
     programs.opencode = {
@@ -90,7 +90,7 @@ in {
       '';
 
       settings = {
-        provider.openai.models."gpt-5.6-sol".variants = {
+        provider.openai.models."gpt-6.2-sol".variants = {
           build = {
             reasoningEffort = "medium";
             textVerbosity = "low";
@@ -106,7 +106,7 @@ in {
           };
         };
 
-        provider.openai.models."gpt-5.6-luna".variants.subagent = {
+        provider.openai.models."gpt-6.2-luna".variants.subagent = {
           reasoningEffort = "low";
           textVerbosity = "low";
           reasoningSummary = "auto";
