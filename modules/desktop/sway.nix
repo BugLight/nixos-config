@@ -33,6 +33,7 @@
         focus = {
           followMouse = "always";
           mouseWarping = true;
+          newWindow = "focus";
         };
 
         gaps = {
