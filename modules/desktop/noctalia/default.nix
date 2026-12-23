@@ -12,6 +12,12 @@
       inputs.self.modules.homeManager.noctalia-sway
     ];
 
+    # Use noctalia binary cache
+    nix.settings = {
+      extra-substituters = ["https://noctalia.cachix.org"];
+      extra-trusted-public-keys = ["noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4="];
+    };
+
     programs.noctalia = {
       enable = true;
       settings = {

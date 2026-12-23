@@ -2,8 +2,12 @@
   nixModule = {pkgs, ...}: {
     nix.package = lib.mkDefault pkgs.nix;
 
-    # Enable nix flakes support
-    nix.settings.experimental-features = ["nix-command" "flakes"];
+    nix.settings = {
+      # Enable nix flakes support
+      experimental-features = ["nix-command" "flakes"];
+
+      trusted-users = ["@wheel"];
+    };
   };
 
   nixGarbageCollectionModule = {
