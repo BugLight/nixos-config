@@ -46,6 +46,14 @@
             xkb_layout = "us,ru";
             xkb_options = "grp:win_space_toggle";
           };
+
+          "type:touchpad" = {
+            click_method = "clickfinger";
+            clickfinger_button_map = "lrm";
+            events = "disabled_on_external_mouse";
+            natural_scroll = "enabled";
+            tap = "disabled";
+          };
         };
 
         terminal = config.terminal.package.meta.mainProgram;
@@ -54,8 +62,8 @@
       };
 
       extraConfig = ''
-        bindgesture swipe:right workspace next
-        bindgesture swipe:left workspace prev
+        bindgesture swipe:right workspace prev
+        bindgesture swipe:left workspace next
 
         bindgesture pinch:inward \
           [floating con_id=__focused__ workspace=__focused__] \
