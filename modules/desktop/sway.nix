@@ -34,6 +34,9 @@
         defaultWorkspace = "1";
         modifier = "Mod4";
 
+        # For keybinds to work on both layouts
+        bindkeysToCode = true;
+
         floating.titlebar = true;
 
         focus = {
