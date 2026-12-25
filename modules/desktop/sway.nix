@@ -100,7 +100,10 @@
             floating disable
 
         # SwayFX
-        animation_duration_ms 450
+
+        # requires swayfx >= 0.6
+        # also seems to be unstable sometimes
+        # animation_duration_ms 450
 
         shadows enable
 
