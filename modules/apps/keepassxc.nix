@@ -38,7 +38,9 @@
         Service = {
           Type = "dbus";
           BusName = "org.freedesktop.secrets";
-          ExecStart = "${config.programs.keepassxc.package}/bin/keepassxc";
+          ExecStart = ''|${config.programs.keepassxc.package}/bin/keepassxc \
+            ${config.home.homeDirectory}/Passwords/Passwords.kdbx
+          '';
           Restart = "always";
         };
 
