@@ -46,21 +46,25 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    sops-nix = {
-      url = "github:Mic92/sops-nix";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
     nix-flatpak.url = "github:gmodena/nix-flatpak/?ref=latest";
 
     # File manager for Wayland
     luciole.url = "github:noctalia-dev/luciole/cachix";
+
+    # A postmodern secrets manager for NixOS
+    nix-secrets.url = "github:unnamed-systems/nix-secrets";
 
     # Other non-flake inputs
 
     powerlevel10k = {
       url = "github:romkatv/powerlevel10k";
       flake = false;
+    };
+
+    secrets = {
+      url = "ssh://git@github.com/buglight/nixos-secrets.git";
+      flake = false;
+      type = "git";
     };
   };
 

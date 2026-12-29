@@ -26,8 +26,8 @@
         };
 
         systemd.user.services.syncthing.Unit = {
-          After = ["sops-nix.service"];
-          Requires = ["sops-nix.service"];
+          After = ["nix-secrets-activate.service"];
+          Requires = ["nix-secrets-activate.service"];
         };
 
         assertions = [
@@ -43,19 +43,17 @@
         ];
       }
       (lib.mkIf (hostname != null) {
-        sops.secrets.syncthing_cert = {
-          sopsFile = "${inputs.self}/secrets/${hostname}/syncthing.cert.pem";
-          format = "binary";
+        security.nix-secrets.secrets.syncthing_cert = {
+          name = "${hostname}/syncthing.cert.pem";
         };
 
-        sops.secrets.syncthing_key = {
-          sopsFile = "${inputs.self}/secrets/${hostname}/syncthing.key.pem";
-          format = "binary";
+        security.nix-secrets.secrets.syncthing_key = {
+          name = "${hostname}/syncthing.key.pem";
         };
 
         services.syncthing = {
-          key = lib.mkDefault config.sops.secrets.syncthing_key.path;
-          cert = lib.mkDefault config.sops.secrets.syncthing_cert.path;
+          key = lib.mkDefault config.security.nix-secrets.secrets.syncthing_key.path;
+          cert = lib.mkDefault config.security.nix-secrets.secrets.syncthing_cert.path;
         };
       })
     ];

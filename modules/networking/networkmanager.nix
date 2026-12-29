@@ -3,14 +3,12 @@
     networking.networkmanager.enable = true;
   };
 
-  flake.modules.nixos.sops = {config, ...}: {
-    sops.secrets.wifi = {
-      restartUnits = ["NetworkManager.service"];
-    };
+  flake.modules.nixos.secrets = {config, ...}: {
+    security.nix-secrets.secrets.wifi.restartUnits = ["NetworkManager.service"];
 
     networking.networkmanager.ensureProfiles = {
       environmentFiles = [
-        config.sops.secrets.wifi.path
+        config.security.nix-secrets.secrets.wifi.path
       ];
 
       profiles = {

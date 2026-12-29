@@ -13,9 +13,9 @@
     config = {
       systemd.user.services.importPgpKeys = {
         Unit = {
-          Description = "Import user PGP private keys decrypted by sops-nix";
-          After = ["sops-nix.service"];
-          Requires = ["gpg-agent.service" "sops-nix.service"];
+          Description = "Import user PGP private keys decrypted by nix-secrets";
+          After = ["nix-secrets-activate.service"];
+          Requires = ["gpg-agent.service" "nix-secrets-activate.service"];
         };
 
         Service = {

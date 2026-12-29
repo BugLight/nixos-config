@@ -36,7 +36,7 @@ in {
       opencode
       openpgp
       protonmail-bridge
-      sops
+      secrets
       syncthing
       telegram
       thunderbird
@@ -54,9 +54,9 @@ in {
     services.flatpak.packages = ["app.xmcl.voxelum"];
 
     # OpenPGP keys
-    sops.secrets.pgp_buglight.mode = "0400";
+    security.nix-secrets.secrets."buglight.pgp".mode = "0400";
     buglight.openpgp.keys = [
-      config.sops.secrets.pgp_buglight.path
+      config.security.nix-secrets.secrets."buglight.pgp".path
     ];
 
     # Git config

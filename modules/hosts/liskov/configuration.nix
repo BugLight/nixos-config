@@ -20,7 +20,7 @@
       graphical-boot
       noctalia-greeter
       power
-      sops
+      secrets
       secure-boot
       steam
       sway
